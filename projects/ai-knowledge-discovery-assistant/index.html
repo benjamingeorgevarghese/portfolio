@@ -17,7 +17,7 @@
 <h2>The trade-off</h2>
 <p>The reranker scores best, but it is only one question ahead of hybrid search alone (three better, two worse) and takes seconds instead of milliseconds on a CPU. With a bigger document set or a GPU, that choice should be measured again.</p>
 <h2>Engineering</h2>
-<ul><li>Sign-in with email one-time codes, rate limiting and an audit log.</li><li>Uploads of PDF, Word, text, Markdown and CSV files, with version replacement.</li><li>Runs with Docker. Tests and retrieval evals run on GitHub Actions.</li></ul>
+<ul><li>Sign-in with email one-time codes, rate limiting and an audit log.</li><li>Uploads of PDF, Word, text, Markdown and CSV files, with version replacement.</li><li>Limits of 20 questions per person an hour and 80 a day in total, so one visitor cannot use up the AI key, and a switch that turns off sign-up before the app is shared.</li><li>Runs with Docker. Tests and retrieval evals run on GitHub Actions.</li></ul>
 <h2>Known limits</h2>
 <ul><li>The relevance gate made the right call on 93.2% of 74 questions, but let through 5 of the 12 that the documents cannot answer, 4 of them through a keyword fallback. The model declined them, but the gate itself is unchanged.</li><li>The defence against planted instructions is tested on one wording only, so others may still work.</li><li>The test set is small, so one question moves a score by more than a point.</li><li>Every signed-in user can read every document.</li><li>One server process only: one-time codes and the keyword index live in memory.</li></ul>
 <h2>Code</h2>
